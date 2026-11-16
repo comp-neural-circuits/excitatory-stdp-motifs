@@ -48,7 +48,7 @@ const N_MOTIFS = 16
 # MOTIF COUNTING
 # ==============================================================================
 """
-    motif_distribution_updated(W, wmax, w_thresh; tol=TOL) -> Vector{Int}
+    motif_distribution(W, wmax, w_thresh; tol=TOL) -> Vector{Int}
 
 Count the 16 canonical 3-node motifs in the thresholded connectivity matrix
 `W` (entries > `w_thresh` are connected). Returns a vector of 18 counts:
@@ -235,7 +235,7 @@ function plot_motif_distributions(res; target_trial=nothing)
         tot16, full16 = m_avg[16], m_avg[17]
         p = bar(1:15, m_avg[1:15]; yerror = m_std[1:15], color = COL_BASE,
                 title = title_str, kw...)
-        # motif 16: orange = total, blue overlay = part with at least one link in bounds
+        # motif 16: blue = total, orange overlay = part with at least one link in bounds
         bar!(p, [16], [tot16]; yerror = [m_std[16]], color = COL_FULL, kw...)
         bar!(p, [16], [max(0.0, tot16 - full16)]; color = COL_BASE, kw...)
         push!(plots, p)
