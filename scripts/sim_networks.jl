@@ -44,7 +44,6 @@ using Random
 RULE = 'H'      # plasticity rule for E->E synapses: 'H' = Hebbian (PairSTDP). Change it to:
                 # 'A' = anti-Hebbian (PairSTDP with swapped potentiation/depression),
                 # 'S' = symmetric (SymmetricSTDP). Also used in output file naming. 
-                # see lines 130-150 for how to change the plasticity rule in the code.
 
 @assert RULE in ('H', 'A', 'S') "RULE must be one of 'H', 'A', 'S'"
 
@@ -54,11 +53,11 @@ RULE = 'H'      # plasticity rule for E->E synapses: 'H' = Hebbian (PairSTDP). C
 # theta/gamma ranges depend on the plasticity rule: 'H' explores a broad range,
 # while 'A' and 'S' explore a narrow range close to 1 (symmetric/balanced regime).
 if RULE == 'H'
-    const theta_range = [0.5, 0.9, 1.0, 1.5, 5.0] # depression/potentiation ratio parameter, 25 values
-    const gamma_range = [0.8, 1.0, 1.1, 1.25]  # ratio of STDP time constants (tau_minus/tau_plus), 17 values
+    const theta_range = [0.5, 0.9, 1.0, 1.5, 5.0] # depression/potentiation ratio parameter
+    const gamma_range = [0.8, 1.0, 1.1, 1.25]  # ratio of STDP time constants (tau_minus/tau_plus)
 else # RULE in ('A', 'S')
-    const theta_range = [0.9, 1.2]  # depression/potentiation ratio parameter, 41 values
-    const gamma_range = [0.9, 2.0]  # ratio of STDP time constants (tau_minus/tau_plus), 9 values
+    const theta_range = [0.9, 1.2]  # depression/potentiation ratio parameter
+    const gamma_range = [0.9, 2.0]  # ratio of STDP time constants (tau_minus/tau_plus)
 end
 const n_trials = 10               # number of repeated trials per (theta, gamma) pair
 
