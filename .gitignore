@@ -6,3 +6,6 @@ data/
 
 # Julia temporary files
 *.ji
+
+# testing T_end
+scripts/testing_T_end.jl
