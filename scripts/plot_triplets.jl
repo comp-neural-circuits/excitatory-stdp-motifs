@@ -46,12 +46,12 @@ const MOTIF_COLORMAP = [
 ]
 const MOTIF_LABELS = [
     "1: unconnected",
-    "2,4,5,6: no bidirectional",
-    "10,11: unidirectional",
-    "12-15: bidirectional",
-    "3,9: symmetry",
-    "16: all-to-all (>= wmax)",
-    "16: within bounds",
+    "2,4,5,6: absent or unidirectional",
+    "10,11: only unidirectional",
+    "12-15: unidirectional or bidirectional",
+    "3,9: absent or bidirectional",
+    "16: all-to-all (at bounds)",
+    "16:all-to-all (within bounds)",
     "7,8: others",
 ]
 
@@ -229,7 +229,7 @@ function compute_motif_heatmap(df::DataFrame; w_thresh::Real=W_THRESH, wmax::Rea
             end
         end
 
-        heatmap_avg[j, i, :] .= rgb_sum ./ length(rows)   # matches MATLAB: divides by n trials, not n classified
+        heatmap_avg[j, i, :] .= rgb_sum ./ length(rows)   # divides by n trials, not n classified
     end
 
     return (; unique_thetas, unique_gammas, heatmap_avg, df)
